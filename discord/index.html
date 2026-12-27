@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubles – Discord</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1d1f23; --muted:#5b6270; --accent:#b4382a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141518; --fg:#e8e9ec; --muted:#a2a8b3; --accent:#e0705f; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:56px 16px; }
+  h1 { margin:0 0 8px; } p { color:var(--muted); } a { color:var(--accent); }
+  .go { display:inline-block; padding:14px 28px; border-radius:8px; background:var(--accent); color:#ffffff; font-size:1.15rem; font-weight:600; text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Troubles on Discord</h1>
+<p id="say">There's no invite right now. Please try again soon.</p>
+<p id="button" hidden><a class="go" id="go" rel="noopener">Join the Discord</a></p>
+<noscript><p>This page needs JavaScript to send you on.</p></noscript>
+<p><a href="../">Troubled Studios</a></p>
+</main>
+<script>
+  var INVITE = "https://discord.gg/zMA9WTqxh4", ENDS = null;
+  if (/^https:\/\/discord\.(gg|com\/invite)\/[A-Za-z0-9-]+$/.test(INVITE) && (ENDS === null || Date.now() < ENDS)) {
+    document.getElementById("say").textContent = "Taking you to the invite. If nothing happens, press the button.";
+    document.getElementById("go").href = INVITE;
+    document.getElementById("button").hidden = false;
+    setTimeout(function () { location.replace(INVITE); }, 800);
+  }
+</script>
+</body>
+</html>
